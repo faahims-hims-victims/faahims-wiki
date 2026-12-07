@@ -2,7 +2,7 @@
 <!--
   faahims.wiki document archive sitemap
 
-  80 documents, 1,130 pages, all with extractable text layers and
+  85 documents, 1,485 pages, all with extractable text layers and
   indexed for on-site full-text search at /search-index.json.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -17,18 +17,22 @@
   <url><loc>https://faahims.wiki/docs/paf/braun-petition-for-writ-of-mandamus-2024.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/cabin-crew-wellbeing-report-2022.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/danford-delta-alpa-arbitration-award-18-14-2021.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://faahims.wiki/docs/paf/dot-learning-agenda-2022.pdf</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/dot-oig-hims-audit-announcement-2026.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/erwin-v-faa-dc-circuit-2021.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/faa-14-cfr-67-mental-standards.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/faa-alcohol-status-report-for-ame.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/faa-alpa-hims-agreement-693KA9-20-H-00004-2020.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.9</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/faa-berry-2009-legal-interpretation.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://faahims.wiki/docs/paf/faa-cami-drugs-alcohol-pilot-fatalities-2004-2008.pdf</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/faa-certification-aid-hims-drug-alcohol-initial.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/faa-da-event-certification-aid-required-information.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/faa-da-monitoring-hims-faqs-2026.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/faa-drug-alcohol-monitoring-recertification-aid.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/faa-drug-use-disposition-table.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/faa-dui-dwi-alcohol-incidents-disposition-table.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://faahims.wiki/docs/paf/faa-federal-air-surgeons-medical-bulletin-vol-57-no-2-2022.pdf</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://faahims.wiki/docs/paf/faa-form-8500-8-application-for-airman-medical-certificate.pdf</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/faa-giovanetti-letter-to-hims-stakeholders-2020.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/faa-guidance-hims-airmen-furlough.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/faa-hims-ame-change-request.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
@@ -80,6 +84,8 @@
   <url><loc>https://faahims.wiki/docs/paf/hims-rfi-response-snyder.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.9</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/himsprogram-com-hims-page.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/mclellan-nas-presentation-2022.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://faahims.wiki/docs/paf/nas-call-for-perspectives-results-deidentified.csv</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://faahims.wiki/docs/paf/nas-call-for-perspectives-results-deidentified.pdf</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/nas-fadap-evaluation-questions.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/ntsb-park-petition-decision-2024.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/petitt-v-delta-alj-decision-2020.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
