@@ -451,6 +451,9 @@ border-radius:0 4px 4px 0;font-size:.83rem;color:#c8d8ea;line-height:1.45;text-d
 .dr-hit mark{background:#ffe49c;color:#111;padding:0 1px;border-radius:2px}
 .dr-empty{color:#7e93ab;font-size:.85rem;padding:10px 2px}
 .dr-more{color:#7e93ab;font-size:.78rem;padding:6px 2px 2px}
+.dr-btn{display:block;margin:4px 0 2px;padding:4px 10px;font-size:.78rem;border:1px solid #33506e;border-radius:6px;background:#1a3a5c;color:#dbe8fb;cursor:pointer}
+.dr-btn:hover{background:#2563eb}
+.dr-btn-more{margin-top:12px}
 /* Short viewports (phones in landscape): the two-row bar ate 58% of the screen.
    Keep both boxes and their bold labels, drop the explanatory notes. */
 @media(max-height:500px){
@@ -867,6 +870,20 @@ var box=document.getElementById("searchbox"),
     root=document.getElementsByTagName("main")[0]||document.body,
     marks=[],cur=-1,timer=null,MAX=600;
 function setCount(t){if(countEl){countEl.textContent=t;}}
+/* Article search. Matches are found in the running text of each block, so a
+   phrase is found even where it runs through a link, italics or a citation
+   marker. Spaces, quotes and dashes are compared in a plain form, so a typed
+   space finds a non-breaking one and a typed ' finds a curly one. */
+var matches=[],truncated=false;
+function plain(s){
+  var t=s.replace(/[   -   　\t\n\r\f\v]/g," ")
+         .replace(/[‘’‚‛′ʼ]/g,"'")
+         .replace(/[“”„‟″]/g,'"')
+         .replace(/[‐-―−]/g,"-");
+  var l=t.toLowerCase();
+  return l.length===t.length?l:t;
+}
+var BLOCK={P:1,LI:1,TD:1,TH:1,H1:1,H2:1,H3:1,H4:1,H5:1,H6:1,DIV:1,FIGCAPTION:1,BLOCKQUOTE:1,CAPTION:1,DT:1,DD:1,CITE:1,ASIDE:1,MAIN:1,FOOTER:1,NAV:1,TR:1,FIGURE:1};
 function unwrap(){
   for(var i=0;i<marks.length;i++){
     var m=marks[i],p=m.parentNode;
@@ -875,34 +892,54 @@ function unwrap(){
     p.removeChild(m);
   }
   if(marks.length&&root.normalize){root.normalize();}
-  marks=[];cur=-1;setCount("");
+  marks=[];matches=[];truncated=false;cur=-1;setCount("");
 }
 function highlight(q){
   unwrap();
-  if(!q||q.length<2){return;}
-  var ql=q.toLowerCase(),qe=q.length,found=[],n;
+  q=plain(q||"").replace(/ +/g," ").replace(/^ | $/g,"");
+  if(q.length<2){return;}
+  var nodes=[],text=[],nodeOf=[],offOf=[],n,lastBlock=null,lastSpace=true;
   var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false);
   while((n=tw.nextNode())){
-    var pn=n.parentNode?n.parentNode.nodeName:"";
-    if(pn==="SCRIPT"||pn==="STYLE"){continue;}
-    if(n.nodeValue.toLowerCase().indexOf(ql)!==-1){found.push(n);}
-    if(found.length>MAX){break;}
-  }
-  for(var i=0;i<found.length&&marks.length<MAX;i++){
-    var node=found[i];
-    while(node&&node.nodeType===3){
-      var idx=node.nodeValue.toLowerCase().indexOf(ql);
-      if(idx===-1){break;}
-      var range=document.createRange();
-      range.setStart(node,idx);range.setEnd(node,idx+qe);
-      var mk=document.createElement("mark");mk.className="shl";
-      try{range.surroundContents(mk);}catch(err){break;}
-      marks.push(mk);
-      node=mk.nextSibling;
-      if(marks.length>=MAX){break;}
+    var p=n.parentNode,skip=false,blk=null;
+    while(p&&p!==root){
+      var nm=p.nodeName;
+      if(nm==="SCRIPT"||nm==="STYLE"||(nm==="SUP"&&/(^|\s)ref(\s|$)/.test(p.className||""))){skip=true;break;}
+      if(!blk&&BLOCK[nm]){blk=p;}
+      p=p.parentNode;
+    }
+    if(skip){continue;}
+    if(blk!==lastBlock){text.push("\u0001");nodeOf.push(-1);offOf.push(0);lastBlock=blk;lastSpace=true;}
+    var v=plain(n.nodeValue),ni=nodes.length;nodes.push(n);
+    for(var k=0;k<v.length;k++){
+      var ch=v.charAt(k);
+      if(ch===" "){if(lastSpace){continue;}lastSpace=true;}else{lastSpace=false;}
+      text.push(ch);nodeOf.push(ni);offOf.push(k);
     }
   }
-  if(marks.length){go(0);}
+  var hay=text.join(""),from=0,pos,ranges=[],count=0;
+  while((pos=hay.indexOf(q,from))!==-1){
+    if(count>=MAX){truncated=true;break;}
+    var end=pos+q.length,a=pos;
+    while(a<end){
+      var ni2=nodeOf[a],b=a;
+      while(b+1<end&&nodeOf[b+1]===ni2){b++;}
+      ranges.push({m:count,node:nodes[ni2],s:offOf[a],e:offOf[b]+1});
+      a=b+1;
+    }
+    count++;from=end;
+  }
+  for(var i=0;i<count;i++){matches.push([]);}
+  for(var r=ranges.length-1;r>=0;r--){
+    var rg=ranges[r],range=document.createRange(),mk=document.createElement("mark");
+    mk.className="shl";
+    try{range.setStart(rg.node,rg.s);range.setEnd(rg.node,rg.e);range.surroundContents(mk);}catch(err){continue;}
+    marks.push(mk);matches[rg.m].unshift(mk);
+  }
+  var kept=[];
+  for(var j=0;j<matches.length;j++){if(matches[j].length){kept.push(matches[j]);}}
+  matches=kept;
+  if(matches.length){go(0);}
   else{setCount("No matches");}
 }
 /* single source of truth for the sticky bar height */
@@ -996,20 +1033,23 @@ if(document.addEventListener){
   },false);
 }
 function go(i){
-  if(!marks.length){return;}
-  if(cur>=0&&marks[cur]){marks[cur].className="shl";}
-  cur=((i%marks.length)+marks.length)%marks.length;
-  var m=marks[cur];m.className="shl cur";
+  if(!matches.length){return;}
+  var k;
+  if(cur>=0&&matches[cur]){for(k=0;k<matches[cur].length;k++){matches[cur][k].className="shl";}}
+  cur=((i%matches.length)+matches.length)%matches.length;
+  var g=matches[cur];
+  for(k=0;k<g.length;k++){g[k].className="shl cur";}
+  var m=g[0];
   var r=m.getBoundingClientRect?m.getBoundingClientRect():null;
   var y=window.pageYOffset||document.documentElement.scrollTop||0;
   if(r){window.scrollTo(0,Math.max(0,r.top+y-barOffset()));}
-  setCount((cur+1)+" / "+marks.length);
+  setCount((cur+1)+" / "+matches.length+(truncated?"+":""));
 }
 if(box){
   box.onkeydown=function(e){
     e=e||window.event;
     var k=e.keyCode||e.which;
-    if(k===13){if(e.preventDefault){e.preventDefault();}if(marks.length){go(e.shiftKey?cur-1:cur+1);}else{highlight(box.value);}return false;}
+    if(k===13){if(e.preventDefault){e.preventDefault();}if(matches.length){go(e.shiftKey?cur-1:cur+1);}else{highlight(box.value);}return false;}
     if(k===27){box.value="";unwrap();}
   };
   box.oninput=function(){
@@ -1017,8 +1057,8 @@ if(box){
     timer=setTimeout(function(){highlight(box.value);},300);
   };
 }
-if(nextB){nextB.onclick=function(){if(marks.length){go(cur+1);}else if(box){highlight(box.value);}};}
-if(prevB){prevB.onclick=function(){if(marks.length){go(cur-1);}else if(box){highlight(box.value);}};}
+if(nextB){nextB.onclick=function(){if(matches.length){go(cur+1);}else if(box){highlight(box.value);}};}
+if(prevB){prevB.onclick=function(){if(matches.length){go(cur-1);}else if(box){highlight(box.value);}};}
 if(clearB){clearB.onclick=function(){if(box){box.value="";}unwrap();};}
 })();
 /* ---- document full-text search ---- */
@@ -1073,8 +1113,8 @@ function hi(s,toks){
   return out;
 }
 
-function snippet(text,anchors,needles){
-  var lo=text.toLowerCase(),anchor=-1,alen=0;
+function snippet(text,lo,anchors,needles){
+  var anchor=-1,alen=0;
   for(var i=0;i<anchors.length;i++){
     var p=lo.indexOf(anchors[i]);
     if(p!==-1&&(anchor===-1||p<anchor)){anchor=p;alen=anchors[i].length;}
@@ -1085,9 +1125,55 @@ function snippet(text,anchors,needles){
   return hi(s,needles);
 }
 
+/* Same plain form as the article search, plus the ligatures PDF text carries. */
+function plainDoc(s){
+  return String(s).replace(/[   -   　]/g," ")
+    .replace(/[‘’‚‛′ʼ]/g,"'")
+    .replace(/[“”„‟″]/g,'"')
+    .replace(/[‐-―−]/g,"-")
+    .replace(/ﬀ/g,"ff").replace(/ﬁ/g,"fi").replace(/ﬂ/g,"fl").replace(/ﬃ/g,"ffi").replace(/ﬄ/g,"ffl");
+}
+function pageText(pg){
+  if(pg.x===undefined){pg.x=plainDoc(pg.t);pg.lo=pg.x.toLowerCase();if(pg.lo.length!==pg.x.length){pg.lo=pg.x;}}
+  return pg;
+}
+var state=null;
+function render(){
+  if(!state){return;}
+  var res=state.res,out=[],pagesTotal=0,d,k;
+  for(d=0;d<res.length;d++){pagesTotal+=res[d].scored.length;}
+  for(d=0;d<res.length&&d<state.docLimit;d++){
+    var R=res[d],doc=R.doc,fsafe=safeFile(doc.f),tot=safeInt(doc.pg),np=R.scored.length;
+    var h='<div class="dr-doc">'+esc(doc.ti)+
+          '<span class="dr-file">'+esc(fsafe||doc.f)+' · '+np+' page'+(np===1?'':'s')+' match'+(np===1?'es':'')+'</span></div>';
+    if(!fsafe){out.push(h);continue;}
+    var open=!!state.open[d],list=R.scored;
+    if(open){list=list.slice().sort(function(a,b){return safeInt(a.page.n)-safeInt(b.page.n);});}
+    var lim=open?list.length:Math.min(MAXHIT,list.length);
+    for(k=0;k<lim;k++){
+      var page=list[k].page,pn=safeInt(page.n);
+      var sn=snippet(page.x,page.lo,state.anchors,state.needles)||"";
+      h+='<a class="dr-hit" href="/docs/paf/'+encodeURIComponent(fsafe)+'#page='+pn+
+         (state.pq?'&search='+state.pq:'')+'" target="_blank" rel="noopener noreferrer">'+
+         '<span class="dr-pg">page '+pn+' of '+tot+'</span>'+sn+'</a>';
+    }
+    if(np>MAXHIT){
+      h+='<button type="button" class="dr-btn" data-doc="'+d+'">'+
+         (open?'Show fewer pages':'Show all '+np+' matching pages in this document')+'</button>';
+    }
+    out.push(h);
+  }
+  var extra="";
+  if(res.length>state.docLimit){
+    extra='<button type="button" class="dr-btn dr-btn-more" data-more="1">Show '+safeInt(res.length-state.docLimit)+' more matching document'+(res.length-state.docLimit===1?'':'s')+'</button>';
+  }
+  pane.innerHTML=out.join("")+extra;
+  pane.className="on";
+  say(res.length+" document"+(res.length===1?"":"s")+", "+pagesTotal+" page"+(pagesTotal===1?"":"s"));
+}
 function run(raw){
-  var q=raw.toLowerCase(),qt=q.trim();
-  if(qt.length<3){pane.className="";pane.innerHTML="";say(qt.length?"3+ characters":"");return;}
+  var q=plainDoc(raw).toLowerCase(),qt=q.replace(/^\s+|\s+$/g,"");
+  if(qt.length<3){state=null;pane.className="";pane.innerHTML="";say(qt.length?"3+ characters":"");return;}
   /* Operators: "quoted phrase" matches those words in order; a leading - on a
      word or a "phrase" excludes it; a leading + is accepted and treated as a
      normal required word (every term is already required). Anything else is a
@@ -1106,7 +1192,7 @@ function run(raw){
     }
   }
   reqW=uniq(reqW);reqP=uniq(reqP);negW=uniq(negW);negP=uniq(negP);
-  if(!reqW.length&&!reqP.length){pane.className="";pane.innerHTML="";say(negW.length||negP.length?"add a term to search":"");return;}
+  if(!reqW.length&&!reqP.length){state=null;pane.className="";pane.innerHTML="";say(negW.length||negP.length?"add a term to search":"");return;}
   var hasP=(reqP.length+negP.length)>0;
   var needles=[],anchors=[],i,j,ws;
   for(i=0;i<reqP.length;i++){needles.push(reqP[i]);ws=reqP[i].split(" ");for(j=0;j<ws.length;j++){if(ws[j]){needles.push(ws[j]);anchors.push(ws[j]);}}}
@@ -1116,13 +1202,13 @@ function run(raw){
   var top=needles.length?needles[0]:"";
   load(function(){
     if(!idx){return;}
-    var out=[],docsMatched=0;
+    var res=[];
     for(var d=0;d<idx.docs.length;d++){
-      var doc=idx.docs[d],presW=[],presP=[],scored=[],excluded=false,t,p,pg,lo,loN,c;
+      var doc=idx.docs[d],presW=[],presP=[],scored=[],excluded=false,t,p,pg,lo,loN,c,best=0,nbest=0;
       for(t=0;t<reqW.length;t++){presW[t]=false;}
       for(t=0;t<reqP.length;t++){presP[t]=false;}
       for(p=0;p<doc.pages.length;p++){
-        pg=doc.pages[p];lo=pg.t.toLowerCase();loN=hasP?lo.replace(/\s+/g," "):lo;
+        pg=pageText(doc.pages[p]);lo=pg.lo;loN=hasP?lo.replace(/\s+/g," "):lo;
         for(t=0;t<negW.length;t++){if(lo.indexOf(negW[t])!==-1){excluded=true;break;}}
         if(excluded){break;}
         for(t=0;t<negP.length;t++){if(loN.indexOf(negP[t])!==-1){excluded=true;break;}}
@@ -1130,46 +1216,38 @@ function run(raw){
         c=0;
         for(t=0;t<reqW.length;t++){if(lo.indexOf(reqW[t])!==-1){presW[t]=true;c++;}}
         for(t=0;t<reqP.length;t++){if(loN.indexOf(reqP[t])!==-1){presP[t]=true;c++;}}
-        if(c>0){scored.push({page:pg,score:c});}
+        if(c>0){scored.push({page:pg,score:c});if(c>best){best=c;nbest=1;}else if(c===best){nbest++;}}
       }
       if(excluded){continue;}
       var all=true;
       for(t=0;t<reqW.length;t++){if(!presW[t]){all=false;break;}}
       if(all){for(t=0;t<reqP.length;t++){if(!presP[t]){all=false;break;}}}
       if(!all){continue;}
-      docsMatched++;
-      if(docsMatched>MAXDOC){continue;}
       scored.sort(function(a,b){return (b.score-a.score)||(safeInt(a.page.n)-safeInt(b.page.n));});
-      var h='<div class="dr-doc">'+esc(doc.ti)+
-            '<span class="dr-file">'+esc(safeFile(doc.f)||doc.f)+'</span></div>';
-      var shown=0;
-      for(var k=0;k<scored.length&&shown<MAXHIT;k++){
-        var page=scored[k].page;
-        var sn=snippet(page.t,anchors,needles)||"";
-        var fsafe=safeFile(doc.f),pn=safeInt(page.n),tot=safeInt(doc.pg);
-        if(!fsafe){continue;}
-        /* #search= is honoured by PDF.js (Firefox) and the Adobe plugin, and
-           ignored harmlessly by PDFium (Chrome/Edge) and PDFKit (Safari). Hand
-           the viewer the single longest matched term or phrase. */
-        var pq=encodeURIComponent(String(top).replace(/[#&?"'<>]/g,"").slice(0,80));
-        h+='<a class="dr-hit" href="/docs/paf/'+encodeURIComponent(fsafe)+'#page='+pn+
-           (pq?'&search='+pq:'')+'" target="_blank" rel="noopener noreferrer">'+
-           '<span class="dr-pg">page '+pn+' of '+tot+'</span>'+sn+'</a>';
-        shown++;
-      }
-      out.push(h);
+      res.push({doc:doc,scored:scored,best:best,nbest:nbest,ord:d});
     }
-    if(!docsMatched){
+    if(!res.length){
+      state=null;
       pane.innerHTML='<div class="dr-empty">No matches in the source documents.</div>';
       pane.className="on";say("0 matches");return;
     }
-    var extra="";
-    if(docsMatched>MAXDOC){extra='<div class="dr-more">'+safeInt(docsMatched-MAXDOC)+' further document(s) also match.</div>';}
-    pane.innerHTML=out.join("")+extra;
-    pane.className="on";
-    say(docsMatched+" document"+(docsMatched===1?"":"s")+" match"+(docsMatched===1?"es":""));
+    /* Documents with a page carrying every term come first, then those with
+       the most such pages; archive order breaks ties. */
+    res.sort(function(a,b){return (b.best-a.best)||(b.nbest-a.nbest)||(a.ord-b.ord);});
+    state={res:res,docLimit:MAXDOC,open:{},anchors:anchors,needles:needles,
+           pq:encodeURIComponent(String(top).replace(/[#&?"'<>]/g,"").slice(0,80))};
+    render();
   });
 }
+pane.addEventListener("click",function(e){
+  var n=e.target;
+  while(n&&n!==pane&&!(n.nodeName==="BUTTON"&&/(^|\s)dr-btn(\s|$)/.test(n.className||""))){n=n.parentNode;}
+  if(!n||n===pane||!state){return;}
+  if(e.stopPropagation){e.stopPropagation();}
+  if(n.getAttribute("data-more")){state.docLimit+=MAXDOC;}
+  else{var d=safeInt(n.getAttribute("data-doc"));state.open[d]=!state.open[d];}
+  render();
+},false);
 
 box.oninput=function(){
   if(timer){clearTimeout(timer);}
@@ -1180,9 +1258,9 @@ box.onkeydown=function(e){
   e=e||window.event;
   var k=e.keyCode||e.which;
   if(k===13){if(e.preventDefault){e.preventDefault();}run(box.value);return false;}
-  if(k===27){box.value="";pane.className="";pane.innerHTML="";say("");}
+  if(k===27){box.value="";state=null;pane.className="";pane.innerHTML="";say("");}
 };
-if(clr){clr.onclick=function(){box.value="";pane.className="";pane.innerHTML="";say("");box.focus();};}
+if(clr){clr.onclick=function(){box.value="";state=null;pane.className="";pane.innerHTML="";say("");box.focus();};}
 document.addEventListener("click",function(e){
   if(!pane.className){return;}
   var n=e.target;
