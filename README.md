@@ -1,7 +1,7 @@
 # faahims.wiki
 
 A sourced reference work on the **Human Intervention Motivation Study (HIMS)**, the
-Federal Aviation Administration programme that governs identification, treatment,
+Federal Aviation Administration program that governs identification, treatment,
 monitoring and return-to-duty for aviation professionals with substance use disorders.
 
 **Live site: [faahims.wiki](https://faahims.wiki/)**
@@ -40,7 +40,7 @@ four sources:
   instruments HIMS AMEs work from, including four successive versions of the Step Down
   Plan.
 - **Federal audit, court and rulemaking records**, and the operational documents the
-  programme publishes itself.
+  program publishes itself.
 
 Journal articles under publisher copyright are cited rather than hosted.
 
@@ -73,11 +73,11 @@ Factual corrections are welcome and acted on. Open an issue, or write to the add
 Every quotation in the article is checked against the source document it cites, and
 where that document is in the archive, readers can verify it without leaving the site.
 
-## Licence
+## License
 
 Page content is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-United States government works and programme records reproduced in `docs/paf/` are
+United States government works and program records reproduced in `docs/paf/` are
 public records and carry their own status. Journal articles remain the copyright of
 their publishers and are listed rather than reproduced.
 

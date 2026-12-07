@@ -39,11 +39,14 @@ links and scrolls manually. It decodes URL fragments defensively, and modifier
 and non-primary clicks are passed through to the browser.
 
 **The content security policy.** Delivered by meta tag, since GitHub Pages
-cannot set headers. It permits `'unsafe-inline'` because the site's own script
-and style are inline; hashing them would break the browser-based editing this
-project depends on. The policy is therefore about containment rather than
-prevention: an injected script cannot load external code, beacon data
-off-domain, embed a frame or plugin, or inject a `<base>` tag.
+cannot set headers. It permits inline `<script>` and `<style>` elements
+(`'unsafe-inline'`) because the site's own script and style are inline;
+hashing them would break the browser-based editing this project depends on.
+Inline event-handler attributes are refused outright (`script-src-attr 'none'`),
+so injected markup such as `<img onerror=...>` cannot run code in current
+browsers. Beyond that the policy contains rather than prevents: an injected
+script cannot load code, data or images from another domain, embed a frame or
+plugin, submit a form, or inject a `<base>` tag.
 
 Reports demonstrating a bypass of that containment, or any path from visitor
 input to script execution, are exactly what this policy is for.
@@ -51,7 +54,7 @@ input to script execution, are exactly what this policy is for.
 ## Out of scope
 
 **The hosted documents.** `docs/paf/` contains United States government works
-and programme records — public records, published deliberately. They are not
+and program records — public records, published deliberately. They are not
 assets to be protected, and their being readable is the point. Reports that the
 PDFs are publicly accessible, enumerable, or listed in a sitemap are not
 vulnerabilities.
@@ -61,8 +64,8 @@ headers. `X-Frame-Options`, `Strict-Transport-Security` on a custom domain, and
 `X-Content-Type-Options` cannot be set from a repository. Reports of their
 absence will be acknowledged but cannot be acted on.
 
-**`'unsafe-inline'` in the content security policy.** Known, deliberate, and
-explained above. A demonstrated exploit that the policy fails to contain is in
+**`'unsafe-inline'` for script and style elements in the content security
+policy.** Known, deliberate, and explained above. A demonstrated exploit that the policy fails to contain is in
 scope; the directive's presence by itself is not.
 
 **Self-XSS.** Typing a payload into the site's own search box and observing it
