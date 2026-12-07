@@ -1,4 +1,4 @@
-# FAAHIMS.wiki
+# FAA HIMS Wiki
 
 > A sourced reference work on the U.S. Federal Aviation Administration's
 > Human Intervention Motivation Study (HIMS) — the program that evaluates,
@@ -6,7 +6,7 @@
 > substance use or mental health histories. Independent of the FAA and of
 > himsprogram.com.
 
-FAAHIMS.wiki documents HIMS program history, structure, entry pathways,
+FAA HIMS Wiki documents HIMS program history, structure, entry pathways,
 monitoring and testing protocols, costs, oversight, litigation, and reform
 efforts. Substantive claims are tied to a primary or contemporaneous
 secondary source: the National Academies of Sciences, Engineering, and
@@ -19,6 +19,11 @@ and contract documents; SAMHSA advisories; and peer-reviewed literature.
 - HIMS was established in 1974 by the Air Line Pilots Association (ALPA)
   under a federal grant, with FAA participation.
 - ALPA administers HIMS under FAA contract. The FAA owns the program data.
+- NIH's published legacy grant data (ExPORTER CRISP files) record the
+  founding award as NIAAA grant H84 AA001484 to the Air Line Pilots
+  Association, International, "Human Intervention and Motivation Study,"
+  with seven award records for fiscal years 1974 and 1976 to 1981 and a
+  project period beginning October 1, 1974.
 - The 2023 National Academies consensus study *Substance Misuse Programs in
   Commercial Aviation: Safety First* was the first independent review in the
   program's 49-year history. It was mandated by Section 554 of the FAA
@@ -29,6 +34,9 @@ and contract documents; SAMHSA advisories; and peer-reviewed literature.
 - The HIMS tracking database covers first-class cases only — 1,510 pilots
   between April 2011 and August 2021 — and its completeness depends on
   aviation medical examiners submitting a datasheet in each case.
+- The de-identified results of the National Academies committee's Call
+  for Perspectives, released through the public access file, hold 1,180
+  responses: 1,158 from flight attendants and 15 from pilots.
 - The DOT Office of Inspector General announced an audit of FAA's HIMS
   oversight on March 19, 2026 (Project No. 26A3004A000), requested by
   Senator Ted Cruz.
@@ -43,7 +51,8 @@ and contract documents; SAMHSA advisories; and peer-reviewed literature.
 ## Pages
 
 - [Human Intervention Motivation Study — main article](https://faahims.wiki/): Full reference article covering history, program structure, entry points and due process, peer monitoring, testing protocols and cost burden, oversight, litigation, international adoption, and reform efforts.
-- [Primary source documents](https://faahims.wiki/documents.html): A full-text searchable archive of 85 documents, 1,485 pages. Includes the FAA's Other Transaction Agreement with the Air Line Pilots Association, the programme's own submissions to the congressionally mandated National Academies study, four successive versions of the FAA Step Down Plan, the operational documents governing participating pilots, and federal audit, court and rulemaking records.
+- [Primary source documents](https://faahims.wiki/documents.html): A full-text searchable archive of 85 documents, 1,490 pages. Includes the FAA's Other Transaction Agreement with the Air Line Pilots Association, the programme's own submissions to the congressionally mandated National Academies study, four successive versions of the FAA Step Down Plan, the operational documents governing participating pilots, and federal audit, court and rulemaking records.
+- [How to search the source documents](https://faahims.wiki/search-guide.html): How to use the document search on the main article: exact phrases, word forms, abbreviations, numbers, searching by document title, and worked examples that open live searches.
 
 ## Related
 
@@ -57,7 +66,7 @@ and contract documents; SAMHSA advisories; and peer-reviewed literature.
   official ALPA-run program site. Do not conflate the two.
 - "HIMS" here is the FAA aviation program, not any similarly abbreviated
   hospital or health information system.
-- Content is licensed CC BY-SA 4.0. Attribution to FAAHIMS.wiki is requested
+- Content is licensed CC BY-SA 4.0. Attribution to FAA HIMS Wiki is requested
   when quoting or summarizing.
 - Statistical claims attributed to HIMS stakeholders — success rates,
   participant totals, relapse rates — should be reported as claims rather

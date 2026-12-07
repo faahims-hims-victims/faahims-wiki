@@ -17,8 +17,9 @@ sources it cites. No trackers, no analytics, no third-party requests, no build s
 |---|---|
 | `index.html` | The article. 169 cited references, full-text search, table of contents. |
 | `documents.html` | Index to the document archive, grouped by provenance. |
-| `docs/paf/` | 85 primary source documents, 1,490 pages, all with extractable text. |
-| `search-index.json` | Page-level full-text index of every document, built from the PDFs. |
+| `search-guide.html` | How to use the document search, with worked examples. |
+| `docs/paf/` | 85 primary source documents, 1,490 pages. |
+| `search-index.json` | Page-level full-text index of every document, built from the PDFs. Words printed inside pictures (charts, diagrams, slide titles) are kept beside each page's text and searched with it. |
 | `sitemap-index.xml` | Sitemap index; children are `sitemap.xml` and `sitemap-documents.xml`. |
 | `llms.txt` | Structured summary for language models, per the llms.txt convention. |
 | `robots.txt` | Open to all crawlers, including AI and archival agents. |
@@ -51,7 +52,8 @@ Two independent search modes, both client-side:
 - **Search the source documents** — queries the full text of all 85 documents and links
   to the exact page, carrying the query into the PDF viewer where the viewer supports it.
 
-The document index is fetched only on first use.
+The document index is fetched only on first use. [search-guide.html](https://faahims.wiki/search-guide.html) explains
+how to search, with worked examples.
 
 ## Building and editing
 
@@ -81,5 +83,5 @@ their publishers and are listed rather than reproduced.
 
 ## Not affiliated
 
-FAAHIMS.wiki is not affiliated with the Federal Aviation Administration, the Air Line
+FAA HIMS Wiki is not affiliated with the Federal Aviation Administration, the Air Line
 Pilots Association, or himsprogram.com.
