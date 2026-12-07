@@ -15,9 +15,9 @@ sources it cites. No trackers, no analytics, no third-party requests, no build s
 
 | | |
 |---|---|
-| `index.html` | The article. 165 cited references, full-text search, table of contents. |
+| `index.html` | The article. 169 cited references, full-text search, table of contents. |
 | `documents.html` | Index to the document archive, grouped by provenance. |
-| `docs/paf/` | 80 primary source documents, 1,132 pages, all with extractable text. |
+| `docs/paf/` | 85 primary source documents, 1,490 pages, all with extractable text. |
 | `search-index.json` | Page-level full-text index of every document, built from the PDFs. |
 | `sitemap-index.xml` | Sitemap index; children are `sitemap.xml` and `sitemap-documents.xml`. |
 | `llms.txt` | Structured summary for language models, per the llms.txt convention. |
@@ -25,7 +25,7 @@ sources it cites. No trackers, no analytics, no third-party requests, no build s
 
 ## The document archive
 
-Eighty documents, every page searchable from the article itself. The archive draws on
+Eighty-five documents, every page searchable from the article itself. The archive draws on
 four sources:
 
 - **The FAA's Other Transaction Agreement with the Air Line Pilots Association**
@@ -33,7 +33,8 @@ four sources:
   the congressionally mandated National Academies study. Its scanned pages were put
   through optical character recognition, so the statement of work is searchable.
 - **The National Academies public access file** for project DBASSE-BBCSS-22-01,
-  released by the Public Access Records Office in August 2026.
+  released by the Public Access Records Office in August 2026, with an updated
+  transmission dated 14 October 2026.
 - **The FAA Guide for Aviation Medical Examiners** — the certification and monitoring
   instruments HIMS AMEs work from, including four successive versions of the Step Down
   Plan.
@@ -47,7 +48,7 @@ Journal articles under publisher copyright are cited rather than hosted.
 Two independent search modes, both client-side:
 
 - **Find in this article** — jumps between matches in the page text.
-- **Search the source documents** — queries the full text of all 80 documents and links
+- **Search the source documents** — queries the full text of all 85 documents and links
   to the exact page, carrying the query into the PDF viewer where the viewer supports it.
 
 The document index is fetched only on first use.
