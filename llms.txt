@@ -40,9 +40,14 @@ and contract documents; SAMHSA advisories; and peer-reviewed literature.
 - The DOT Office of Inspector General announced an audit of FAA's HIMS
   oversight on March 19, 2026 (Project No. 26A3004A000), requested by
   Senator Ted Cruz.
-- Minimum monitoring is seven years across five phases; participants remain
-  under indefinite Phase 5 special issuance for the remainder of a flying
-  career. Any relapse or authorization withdrawal resets the phase clock.
+- On November 18, 2026, the FAA's Guide for Aviation Medical Examiners
+  dropped the HIMS AME requirement for pilots treated for anxiety,
+  depression and related conditions; a pilot on an FAA-accepted
+  antidepressant may now work with any AME.
+- The FAA's Step Down Plan has four phases. A pilot spends at least seven
+  years in the first three; the fourth, Maintenance, begins in year eight
+  and continues under special issuance for the rest of a flying career.
+  Any relapse or authorization withdrawal resets the phase clock.
 - Testing uses EtG and PEth biomarkers. SAMHSA has advised that action based
   solely on a positive EtG result is "inappropriate and scientifically
   unsupportable." Neither assay is FDA-approved; both are laboratory

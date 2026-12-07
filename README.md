@@ -15,7 +15,7 @@ sources it cites. No trackers, no analytics, no third-party requests, no build s
 
 | | |
 |---|---|
-| `index.html` | The article. 171 cited references, full-text search, table of contents. |
+| `index.html` | The article. 172 cited references, full-text search, table of contents. |
 | `documents.html` | Index to the document archive, grouped by provenance. |
 | `search-guide.html` | How to use the document search, with worked examples. |
 | `docs/paf/` | 86 primary source documents, 1,492 pages. |
