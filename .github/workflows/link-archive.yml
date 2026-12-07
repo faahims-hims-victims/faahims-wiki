@@ -1,0 +1,114 @@
+name: Link check and archive
+
+# Once a week: reads the two live pages, checks every external link, and asks
+# the Internet Archive's Wayback Machine to save a copy of each cited page, so
+# a source that later moves or disappears still has a snapshot.
+#
+# Reads only the public site. No checkout, no secrets, no repository access.
+# The run fails when a link returns 404 or 410, which makes GitHub send the
+# usual failed-workflow notice. The full report is on the run's Summary page.
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      archive:
+        description: 'Ask the Wayback Machine to save each link (yes or no)'
+        required: false
+        default: 'yes'
+
+permissions: {}
+
+concurrency:
+  group: link-archive
+  cancel-in-progress: false
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check links and request snapshots
+        env:
+          ARCHIVE: ${{ github.event.inputs.archive || 'yes' }}
+        run: |
+          set -euo pipefail
+          cat > check.py <<'PY'
+          import html, os, re, subprocess, sys, time, urllib.parse
+
+          SITE = "https://faahims.wiki/"
+          PAGES = ["", "documents.html"]
+          UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+          # Not sent to the archive: Wikipedia keeps its own history, and
+          # archive links are already snapshots.
+          NO_SAVE = ("wikipedia.org", "web.archive.org", "archive.org", "creativecommons.org")
+
+          def curl(args, timeout):
+              try:
+                  r = subprocess.run(["curl", "-s", "-L", "-o", "/dev/null", "-w", "%{http_code}",
+                                      "--max-time", str(timeout), "-A", UA] + args,
+                                     capture_output=True, text=True, timeout=timeout + 15)
+                  return r.stdout.strip() or "000"
+              except Exception:
+                  return "000"
+
+          links = {}
+          for page in PAGES:
+              body = subprocess.run(["curl", "-fsSL", "--max-time", "60", "-A", UA, SITE + page],
+                                    capture_output=True, text=True, check=True).stdout
+              for raw in re.findall(r'href="(https?://[^"]+)"', body):
+                  url = html.unescape(raw).split("#")[0]
+                  host = urllib.parse.urlsplit(url).hostname or ""
+                  if host == "faahims.wiki" or not host:
+                      continue
+                  links.setdefault(url, set()).add(page or "index.html")
+
+          dead, blocked, ok, saved, unsaved = [], [], 0, 0, []
+          for n, url in enumerate(sorted(links), 1):
+              code = curl(["-r", "0-2047", url], 40)
+              if code in ("000", "429"):
+                  time.sleep(5)
+                  code = curl(["-r", "0-2047", url], 40)
+              if code in ("404", "410"):
+                  dead.append((code, url))
+              elif code in ("200", "206"):
+                  ok += 1
+              else:
+                  blocked.append((code, url))
+              host = urllib.parse.urlsplit(url).hostname or ""
+              if (os.environ.get("ARCHIVE", "yes").lower().startswith("y")
+                      and code not in ("404", "410")
+                      and not any(host == d or host.endswith("." + d) for d in NO_SAVE)):
+                  s = curl(["https://web.archive.org/save/" + url], 90)
+                  if s in ("200", "302"):
+                      saved += 1
+                  else:
+                      unsaved.append((s, url))
+                      if s == "429":
+                          time.sleep(60)
+                  time.sleep(6)
+              print(f"{n}/{len(links)} {code} {url}", flush=True)
+
+          out = [f"## Link check for faahims.wiki", "",
+                 f"- External links checked: **{len(links)}**",
+                 f"- Loading normally: **{ok}**",
+                 f"- Not found (404 or 410): **{len(dead)}**",
+                 f"- Refused or unreachable to an automated check: **{len(blocked)}**",
+                 f"- Snapshots accepted by the Wayback Machine: **{saved}**",
+                 f"- Snapshot requests not accepted: **{len(unsaved)}**", ""]
+          def table(title, rows):
+              if not rows:
+                  return
+              out.extend([f"### {title}", "", "| Code | Link |", "|---|---|"])
+              out.extend(f"| {c} | {u} |" for c, u in rows)
+              out.append("")
+          table("Not found: fix these", dead)
+          table("Refused or unreachable: usually bot blocking, check in a browser if unsure", blocked)
+          table("Snapshot not accepted: retried next week", unsaved)
+          with open(os.environ.get("GITHUB_STEP_SUMMARY", "summary.md"), "a", encoding="utf-8") as fh:
+              fh.write("\n".join(out) + "\n")
+          sys.exit(1 if dead else 0)
+          PY
+          python3 check.py
