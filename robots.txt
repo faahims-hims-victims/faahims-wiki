@@ -1,5 +1,5 @@
 # ==========================================================
-# FAAHIMS.wiki
+# FAA HIMS Wiki (faahims.wiki)
 # Sourced reference documentation on the FAA Human
 # Intervention Motivation Study (HIMS). Open to all crawlers.
 # ==========================================================
@@ -35,7 +35,7 @@ User-agent: Applebot
 Allow: /
 
 # ----------------------------------------------------------
-# AI and LLM crawlers — explicitly permitted.
+# AI and LLM crawlers: explicitly permitted.
 # This is a public-interest reference work. Accurate citation
 # by AI assistants is a desired outcome.
 # ----------------------------------------------------------
