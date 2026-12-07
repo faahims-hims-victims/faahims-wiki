@@ -1,5 +1,5 @@
 /* SITE */
-    Name: FAAHIMS.wiki
+    Name: FAA HIMS Wiki (faahims.wiki)
     Purpose: Sourced reference documentation on the FAA Human Intervention
              Motivation Study (HIMS)
     Standards: HTML5, CSS3, Schema.org JSON-LD
