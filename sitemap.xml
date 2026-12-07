@@ -38,12 +38,12 @@
 
     <image:image>
       <image:loc>https://faahims.wiki/images/faahims-mark-512.png</image:loc>
-      <image:title>FAAHIMS.wiki mark</image:title>
+      <image:title>FAA HIMS Wiki mark</image:title>
     </image:image>
 
     <image:image>
       <image:loc>https://faahims.wiki/images/faahims-mark.svg</image:loc>
-      <image:title>FAAHIMS.wiki mark, vector</image:title>
+      <image:title>FAA HIMS Wiki mark, vector</image:title>
     </image:image>
   </url>
 
@@ -52,6 +52,13 @@
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://faahims.wiki/search-guide.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 
 </urlset>
