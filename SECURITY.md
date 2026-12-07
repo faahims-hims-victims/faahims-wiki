@@ -2,7 +2,7 @@
 
 ## Reporting
 
-Email **FAAHIMSProgram@pm.me**, or use GitHub's
+Email **FAAHIMSProgram[at]pm.me**, or use GitHub's
 [private vulnerability reporting](https://github.com/faahims-hims-victims/faahims-wiki/security/advisories/new)
 if you would rather keep it inside GitHub.
 
