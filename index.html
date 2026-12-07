@@ -347,7 +347,7 @@ h3{font-size:1.2rem;margin-top:1em}h4{font-size:1.05rem}
 .infobox .ib-cap{text-align:center;font-size:.8rem;color:#54595d}
 #toc{display:block;border:1px solid var(--border);background:var(--soft);padding:10px 14px 10px 8px;font-size:.86rem;margin:0;border-radius:4px}
 #toc h2{border:0;font-size:1rem;font-family:inherit;font-weight:700;margin:0 0 4px;text-align:center}
-#toc ol{margin:0;padding-left:1.4em;counter-reset:item}#toc li{display:block}
+#toc ol{margin:0;padding-left:1.4em;counter-reset:item}#toc li{display:block;line-height:1.9}
 #toc li:before{content:counters(item,".") " ";counter-increment:item;color:#54595d}
 figure.thumb{float:right;clear:right;width:270px;margin:0 0 1em 1.5em;border:1px solid var(--border);background:var(--soft);padding:4px;font-size:.82rem}
 figure.thumb img{max-width:100%;height:auto;display:block;margin:0 auto}
@@ -368,7 +368,7 @@ ol.references{font-size:.85rem;column-count:2;column-gap:2.5em;padding-left:0;li
 ol.references li::before{content:attr(data-label) ".";position:absolute;left:0;top:0;width:2.9em;white-space:nowrap;text-align:right;color:#54595d;font-variant-numeric:tabular-nums}
 ol.references li{margin-bottom:.35em;break-inside:avoid;position:relative;padding-left:3.3em}
 .backlinks{color:#54595d}
-footer.site{border-top:1px solid var(--border);background:var(--soft);padding:22px 20px;font-size:.82rem;color:#54595d;text-align:center;line-height:1.8}
+footer.site{border-top:1px solid var(--border);background:var(--soft);padding:22px 20px;font-size:.82rem;color:#54595d;text-align:center;line-height:1.8}footer.site a{text-decoration:underline}
 @media(max-width:760px){.infobox,figure.thumb{float:none;width:100%;margin:1em 0}ol.references{column-count:1}main{padding:12px 14px 40px}table.wikitable{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:normal}table.wikitable th:first-child,table.wikitable td:first-child{white-space:normal}}
 
 .quotebox{float:right;clear:right;width:300px;margin:.4em 0 1em 1.5em;padding:.9em 1em;
@@ -404,7 +404,7 @@ ol.references a{word-break:break-word;overflow-wrap:anywhere}
 #searchbar button{padding:6px 12px;font-size:.85rem;border:1px solid #33506e;border-radius:6px;background:#1a3a5c;color:#dbe8fb;cursor:pointer}
 #searchbar button:hover{background:#2563eb}
 #searchcount{font-size:.8rem;color:#9fb3c8;min-width:86px}
-mark.shl{background:#ffe49c;color:inherit;padding:0}
+mark.shl{background:#ffe49c;color:inherit;padding:0}a mark.shl{color:#1a3a7a}
 mark.shl.cur{background:#ff9632;outline:2px solid #ff9632}
 ol.references li:target,sup.ref:target,
 ol.references li.tgt,sup.ref.tgt,h2.tgt,h3.tgt,h4.tgt{background:#eaf3ff;outline:2px solid #bcd7f7;border-radius:2px}
@@ -460,7 +460,7 @@ border-radius:0 4px 4px 0;font-size:.83rem;color:#c8d8ea;line-height:1.45;text-d
 .dr-help ul{margin:.4em 0 0;padding-left:1.3em}
 .dr-help p{margin:.7em 0 0}
 .dr-help i{color:#fff;font-style:normal;background:#122740;border-radius:3px;padding:0 4px}
-.dr-help a,.dr-empty a{color:#a5d8ff}
+.dr-help a,.dr-empty a{color:#a5d8ff;text-decoration:underline}
 .dr-empty b{color:#c8d8ea}
 /* Short viewports (phones in landscape): the two-row bar ate 58% of the screen.
    Keep both boxes and their bold labels, drop the explanatory notes. */
@@ -489,7 +489,7 @@ border-radius:0 4px 4px 0;font-size:.83rem;color:#c8d8ea;line-height:1.45;text-d
 </style>
 </head>
 <body>
-<div id="netstrip">FAA HIMS Wiki is not affiliated with the Federal Aviation Administration or himsprogram.com</div>
+<aside id="netstrip" aria-label="Disclaimer">FAA HIMS Wiki is not affiliated with the Federal Aviation Administration or himsprogram.com</aside>
 <header class="hero">
   <img class="hero-logo" src="/images/faahims-mark.svg" alt="FAA HIMS Wiki" width="76" height="76" fetchpriority="high" decoding="async">
   <div class="hero-text">
@@ -500,7 +500,7 @@ border-radius:0 4px 4px 0;font-size:.83rem;color:#c8d8ea;line-height:1.45;text-d
   </div>
 </header>
 <div id="searchwrap">
-<div id="searchbar" class="srow" role="search">
+<div id="searchbar" class="srow" role="search" aria-label="Search this article">
 <div class="slabel"><b>Search this article</b> <span class="snote">&#8212; jumps between matches in the text on this page. Does not search the source documents.</span></div>
 <input type="search" id="searchbox" placeholder="Find in this article&#8230;" aria-label="Find in this article" autocomplete="off">
 <button type="button" id="searchprev" aria-label="Previous match" title="Previous match (Shift+Enter)">&#9650;</button>
@@ -508,14 +508,14 @@ border-radius:0 4px 4px 0;font-size:.83rem;color:#c8d8ea;line-height:1.45;text-d
 <button type="button" id="searchclear" aria-label="Clear search" title="Clear (Esc)">&#215;</button>
 <span id="searchcount" aria-live="polite"></span>
 </div>
-<div class="srow second" role="search">
+<div class="srow second" role="search" aria-label="Search the source documents">
 <div class="slabel"><b>Search the source documents</b> <span class="snote">&#8212; full text of all <span id="dsdocs">85</span> primary source documents in the <a href="/documents.html" style="color:#a5d8ff">document archive</a>, <span id="dspages">1,490</span> pages. Results link to the page. Index is rebuilt as documents are released or corrected.</span> <span class="snote sguide"><a href="/search-guide.html" target="_blank" rel="noopener" style="color:#a5d8ff">How to search</a>, or use the ? button for quick tips.</span></div>
 <input type="search" id="docsearchbox" placeholder="Search all source documents&#8230;" aria-label="Search all source documents" autocomplete="off">
 <button type="button" id="docsearchclear" aria-label="Clear document search" title="Clear">&#215;</button>
-<button type="button" id="docsearchhelp" aria-label="Search tips" title="Search tips">?</button>
+<button type="button" id="docsearchhelp" aria-label="Search tips" title="Search tips" aria-controls="docresults" aria-expanded="false">?</button>
 <span id="docsearchcount" aria-live="polite"></span>
 </div>
-<div id="docresults" aria-live="polite"></div>
+<div id="docresults" role="region" aria-label="Document search results"></div>
 </div>
 <main class="layout">
 <aside class="side">
@@ -865,7 +865,7 @@ Images from Wikimedia Commons under their respective licenses.
 This page is likewise available under CC BY-SA 4.0.</p>
 <p>© 2026 FAA HIMS Wiki · Content available under CC BY-SA 4.0 · Updated 2026-12-07</p>
 </footer>
-<a href="#" id="backtotop" aria-label="Back to top">&#8593; Top</a>
+<nav aria-label="Back to top"><a href="#" id="backtotop" aria-label="Back to top">&#8593; Top</a></nav>
 <script>
 (function(){
 "use strict";
@@ -1562,7 +1562,7 @@ function docsWith(g){
   return n;
 }
 function run(raw){
-  pane.removeAttribute("data-help");
+  helpOff();
   var qt=plainDoc(raw).replace(/^\s+|\s+$/g,"");
   if(qt.length<2){want=null;state=null;pane.className="";pane.innerHTML="";if(!loading){say(qt.length?"2+ characters":"");}return;}
   load(function(){
@@ -1632,12 +1632,13 @@ pane.addEventListener("click",function(e){
   else{var d=safeInt(n.getAttribute("data-doc"));state.open[d]=!state.open[d];}
   render();
 },false);
+function helpOff(){pane.removeAttribute("data-help");if(helpB){helpB.setAttribute("aria-expanded","false");}}
 var helpB=document.getElementById("docsearchhelp");
 if(helpB){helpB.onclick=function(e){
   if(e&&e.stopPropagation){e.stopPropagation();}
   if(timer){clearTimeout(timer);timer=null;}
-  if(pane.className&&pane.getAttribute("data-help")){pane.removeAttribute("data-help");pane.className="";pane.innerHTML="";return;}
-  want=null;state=null;pane.innerHTML=HELP;pane.setAttribute("data-help","1");pane.className="on";if(!loading){say("");}
+  if(pane.className&&pane.getAttribute("data-help")){helpOff();pane.className="";pane.innerHTML="";return;}
+  want=null;state=null;pane.innerHTML=HELP;pane.setAttribute("data-help","1");if(helpB){helpB.setAttribute("aria-expanded","true");}pane.className="on";if(!loading){say("");}
 };}
 function fromHash(){
   var m=/^#docs=(.+)$/.exec(location.hash||"");
@@ -1659,9 +1660,9 @@ box.onkeydown=function(e){
   e=e||window.event;
   var k=e.keyCode||e.which;
   if(k===13){if(e.preventDefault){e.preventDefault();}if(timer){clearTimeout(timer);timer=null;}run(box.value);return false;}
-  if(k===27){if(timer){clearTimeout(timer);timer=null;}box.value="";want=null;state=null;pane.removeAttribute("data-help");pane.className="";pane.innerHTML="";if(!loading){say("");}}
+  if(k===27){if(timer){clearTimeout(timer);timer=null;}box.value="";want=null;state=null;helpOff();pane.className="";pane.innerHTML="";if(!loading){say("");}}
 };
-if(clr){clr.onclick=function(){if(timer){clearTimeout(timer);timer=null;}box.value="";want=null;state=null;pane.removeAttribute("data-help");pane.className="";pane.innerHTML="";if(!loading){say("");}box.focus();};}
+if(clr){clr.onclick=function(){if(timer){clearTimeout(timer);timer=null;}box.value="";want=null;state=null;helpOff();pane.className="";pane.innerHTML="";if(!loading){say("");}box.focus();};}
 document.addEventListener("click",function(e){
   if(!pane.className){return;}
   var n=e.target;
