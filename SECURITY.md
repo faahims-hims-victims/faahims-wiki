@@ -19,8 +19,10 @@ small (but dedicated!) number of people, not a staffed security team.
 ## What this project is
 
 A static site on GitHub Pages. Hand-authored HTML with inline CSS and
-JavaScript, no build step, no dependencies, no server-side code, no database,
-no user accounts, no forms, and no data collected from visitors.
+JavaScript, no build step, no server-side code, no database, no user accounts,
+no forms, and no data collected from visitors. One third-party library is
+included: Mozilla PDF.js (Apache-2.0) in `vendor/pdfjs/`, used only by the
+document viewer and served from this site, never from a CDN.
 
 That removes most of the usual attack surface. What remains is worth being
 precise about.
@@ -33,6 +35,18 @@ meet there: the visitor's query, and the contents of the index itself. Both are
 escaped before reaching the DOM, filenames are validated against a strict
 pattern, and page numbers are coerced to integers — but this is the part of the
 code most worth reading if you are looking for a flaw.
+
+**The document viewer.** `viewer.html` reads a file name, a page number and
+search words from its URL. The file name must match a strict pattern and be
+listed in `docs/paf/titles.json`, so the viewer opens only this site's own
+archive PDFs; the page number is coerced to an integer; search words go to
+PDF.js as text and are never inserted as markup. The viewer's content security
+policy allows no inline script at all (`script-src 'self' 'wasm-unsafe-eval'`,
+the second keyword only so PDF.js can run its WebAssembly image decoders),
+workers only from this site or `blob:`, and no frames, plugins or form
+submissions. No PDF.js scripting support is loaded, so JavaScript embedded in a
+PDF does not run, and links inside a document open in a new tab without a
+referrer.
 
 **Anchor and fragment handling.** A delegated click handler intercepts in-page
 links and scrolls manually. It decodes URL fragments defensively, and modifier
@@ -74,6 +88,10 @@ reaches another visitor.
 
 **Findings from automated scanners with no demonstrated impact.** Please read
 the code before reporting.
+
+**Flaws in PDF.js itself** belong with Mozilla. A report that this site's
+copy is out of date, or that the way the viewer configures it exposes a known
+PDF.js issue, is welcome here.
 
 **Third-party sites** this project links to, and the National Academies,
 Federal Aviation Administration, and Air Line Pilots Association, none of whom

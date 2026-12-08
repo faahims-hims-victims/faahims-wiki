@@ -18,7 +18,10 @@ sources it cites. No trackers, no analytics, no third-party requests, no build s
 | `index.html` | The article. 172 cited references, full-text search, table of contents. |
 | `documents.html` | Index to the document archive, grouped by provenance. |
 | `search-guide.html` | How to use the document search, with worked examples. |
+| `viewer.html`, `js/viewer.mjs` | The document viewer. Opens an archive PDF at a given page with the search words highlighted, the same way in every current browser. |
+| `vendor/pdfjs/` | Mozilla PDF.js 6.5.438 (Apache-2.0), unmodified, served from this site. Used only by the viewer. |
 | `docs/paf/` | 86 primary source documents, 1,492 pages. |
+| `docs/paf/titles.json` | File name, title and page count of each archive PDF. The viewer opens only files listed here. |
 | `search-index.json` | Page-level full-text index of every document, built from the PDFs. Words printed inside pictures (charts, diagrams, slide titles) are kept beside each page's text and searched with it. |
 | `sitemap-index.xml` | Sitemap index; children are `sitemap.xml` and `sitemap-documents.xml`. |
 | `llms.txt` | Structured summary for language models, per the llms.txt convention. |
@@ -49,8 +52,10 @@ Journal articles under publisher copyright are cited rather than hosted.
 Two independent search modes, both client-side:
 
 - **Find in this article** — jumps between matches in the page text.
-- **Search the source documents** — queries the full text of all 86 documents and links
-  to the exact page, carrying the query into the PDF viewer where the viewer supports it.
+- **Search the source documents** — queries the full text of all 86 documents. Each result
+  opens the site's own viewer at the matching page with the search words highlighted.
+  When the words on that page are printed inside a picture, the viewer says so and offers
+  the arrows to the next match.
 
 The document index is fetched only on first use. [search-guide.html](https://faahims.wiki/search-guide.html) explains
 how to search, with worked examples.
@@ -61,9 +66,15 @@ There is no build step. The site is hand-authored HTML with inline CSS and JavaS
 served directly by GitHub Pages. Editing `index.html` in the browser is a supported
 workflow, which is why the code avoids anything requiring recompilation.
 
-When adding documents to `docs/paf/`, `search-index.json` and `sitemap-documents.xml`
-must be regenerated together — the archive page, the index and the sitemap are checked
-against each other and must list exactly the same files.
+When adding documents to `docs/paf/`, `search-index.json`, `sitemap-documents.xml` and
+`docs/paf/titles.json` must be regenerated together — the archive page, the index and the sitemap are checked
+against each other and must list exactly the same files. The viewer refuses any file
+that is not in `titles.json`, so a new PDF opens in it only after that file is updated.
+
+`vendor/pdfjs/` is the one piece of code the project did not write. It is copied unchanged
+from the `pdfjs-dist` npm release named in `vendor/pdfjs/README.txt`; to update it, replace
+the folder with the same files from a newer release and check the viewer in Chrome,
+Firefox and Safari.
 
 ## Corrections
 
