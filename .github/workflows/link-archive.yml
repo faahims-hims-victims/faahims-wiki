@@ -1,12 +1,19 @@
 name: Link check and archive
 
 # Once a week: reads the two live pages, checks every external link, and asks
-# the Internet Archive's Wayback Machine to save a copy of each cited page, so
-# a source that later moves or disappears still has a snapshot.
+# the Internet Archive's Wayback Machine to save a copy of each cited page that
+# has no snapshot from the last 30 days, so a source that later moves or
+# disappears still has a copy.
 #
-# Reads only the public site. No checkout, no secrets, no repository access.
-# The run fails when a link returns 404 or 410, which makes GitHub send the
-# usual failed-workflow notice. The full report is on the run's Summary page.
+# The link check reads only the public site: no checkout, no secrets, no
+# repository access. The run fails when a link returns 404 or 410, which makes
+# GitHub send the usual failed-workflow notice. The full report is on the run's
+# Summary page.
+#
+# GitHub turns off scheduled workflows in a public repository after 60 days
+# without a commit. The keepalive job writes today's date to
+# .github/keepalive.txt when the last commit is more than 45 days old, and does
+# nothing otherwise.
 
 on:
   schedule:
@@ -35,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           cat > check.py <<'PY'
-          import html, os, re, subprocess, sys, time, urllib.parse
+          import datetime, html, json, os, re, subprocess, sys, time, urllib.parse
 
           SITE = "https://faahims.wiki/"
           PAGES = ["", "documents.html"]
@@ -54,6 +61,23 @@ jobs:
               except Exception:
                   return "000"
 
+          RECENT = (datetime.datetime.now(datetime.timezone.utc)
+                    - datetime.timedelta(days=30)).strftime("%Y%m%d%H%M%S")
+
+          def recent_copy(url):
+              # True when the Wayback Machine already holds a copy under 30 days old.
+              try:
+                  r = subprocess.run(["curl", "-s", "--max-time", "45", "-A", UA,
+                                      "https://archive.org/wayback/available?url="
+                                      + urllib.parse.quote(url, safe="")],
+                                     capture_output=True, text=True, timeout=60)
+                  c = json.loads(r.stdout).get("archived_snapshots", {}).get("closest") or {}
+              except Exception:
+                  return False
+              ts = str(c.get("timestamp", ""))
+              return (bool(re.fullmatch(r"\d{14}", ts)) and ts >= RECENT
+                      and str(c.get("status", "")).startswith(("2", "3")))
+
           links = {}
           for page in PAGES:
               body = subprocess.run(["curl", "-fsSL", "--max-time", "60", "-A", UA, SITE + page],
@@ -65,7 +89,7 @@ jobs:
                       continue
                   links.setdefault(url, set()).add(page or "index.html")
 
-          dead, blocked, ok, saved, unsaved = [], [], 0, 0, []
+          dead, blocked, ok, saved, unsaved, recent = [], [], 0, 0, [], 0
           for n, url in enumerate(sorted(links), 1):
               code = curl(["-r", "0-2047", url], 40)
               if code in ("000", "429"):
@@ -81,14 +105,18 @@ jobs:
               if (os.environ.get("ARCHIVE", "yes").lower().startswith("y")
                       and code not in ("404", "410")
                       and not any(host == d or host.endswith("." + d) for d in NO_SAVE)):
-                  s = curl(["https://web.archive.org/save/" + url], 90)
-                  if s in ("200", "302"):
-                      saved += 1
+                  if recent_copy(url):
+                      recent += 1
+                      time.sleep(1)
                   else:
-                      unsaved.append((s, url))
-                      if s == "429":
-                          time.sleep(60)
-                  time.sleep(6)
+                      s = curl(["https://web.archive.org/save/" + url], 90)
+                      if s in ("200", "302"):
+                          saved += 1
+                      else:
+                          unsaved.append((s, url))
+                          if s == "429":
+                              time.sleep(60)
+                      time.sleep(6)
               print(f"{n}/{len(links)} {code} {url}", flush=True)
 
           out = [f"## Link check for faahims.wiki", "",
@@ -97,6 +125,7 @@ jobs:
                  f"- Not found (404 or 410): **{len(dead)}**",
                  f"- Refused or unreachable to an automated check: **{len(blocked)}**",
                  f"- Snapshots accepted by the Wayback Machine: **{saved}**",
+                 f"- Skipped, a copy under 30 days old already exists: **{recent}**",
                  f"- Snapshot requests not accepted: **{len(unsaved)}**", ""]
           def table(title, rows):
               if not rows:
@@ -112,3 +141,31 @@ jobs:
           sys.exit(1 if dead else 0)
           PY
           python3 check.py
+
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write  # one small commit, only after 45 quiet days
+    steps:
+      - name: Commit a date if the repository has been quiet for 45 days
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          last=$(gh api "repos/${GITHUB_REPOSITORY}/commits?per_page=1" --jq '.[0].commit.committer.date')
+          age=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 86400 ))
+          echo "Last commit ${last}, ${age} days ago."
+          if [ "$age" -le 45 ]; then
+            exit 0
+          fi
+          path=".github/keepalive.txt"
+          content=$(printf 'Last keepalive: %s\n' "$(date -u +%Y-%m-%d)" | base64 -w0)
+          sha=$(gh api "repos/${GITHUB_REPOSITORY}/contents/${path}" --jq .sha 2>/dev/null || true)
+          args=(-X PUT "repos/${GITHUB_REPOSITORY}/contents/${path}"
+                -f message="Keepalive: no commits for ${age} days" -f content="${content}")
+          if [ -n "$sha" ]; then
+            args+=(-f sha="${sha}")
+          fi
+          gh api "${args[@]}" --jq .commit.sha
