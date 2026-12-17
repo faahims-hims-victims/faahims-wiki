@@ -2,7 +2,8 @@
 <!--
   faahims.wiki document archive sitemap
 
-  85 documents, 1,485 pages, all with extractable text layers and
+  93 documents, 1,567 pages, indexed with the text of every page that
+  carries text (five pages are blank) and
   indexed for on-site full-text search at /search-index.json.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -88,6 +89,13 @@
   <url><loc>https://faahims.wiki/docs/paf/nas-call-for-perspectives-results-deidentified.csv</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/nas-call-for-perspectives-results-deidentified.pdf</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/nas-fadap-evaluation-questions.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://faahims.wiki/docs/paf/nih-niaaa-r01aa009963-application-2005.pdf</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://faahims.wiki/docs/paf/nih-niaaa-r01aa009963-final-progress-report.pdf</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://faahims.wiki/docs/paf/nih-niaaa-r01aa009963-notice-of-award-2006.pdf</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://faahims.wiki/docs/paf/nih-niaaa-r01aa009963-notice-of-award-2007.pdf</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://faahims.wiki/docs/paf/nih-niaaa-r01aa009963-notice-of-award-2008.pdf</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://faahims.wiki/docs/paf/nih-niaaa-r01aa009963-progress-report-2007.pdf</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://faahims.wiki/docs/paf/nih-niaaa-r01aa009963-progress-report-2008.pdf</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/ntsb-park-petition-decision-2024.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/petitt-v-delta-alj-decision-2020.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
   <url><loc>https://faahims.wiki/docs/paf/petitt-v-delta-arb-order-of-remand-2022.pdf</loc><lastmod>2026-08-30</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
