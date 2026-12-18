@@ -15,7 +15,7 @@ sources it cites. No trackers, no analytics, no third-party requests, no build s
 
 | | |
 |---|---|
-| `index.html` | The article. 175 cited references, full-text search, table of contents. |
+| `index.html` | The article. 180 cited references, full-text search, table of contents. |
 | `documents.html` | Index to the document archive, grouped by provenance. |
 | `search-guide.html` | How to use the document search, with worked examples. |
 | `viewer.html`, `js/viewer.mjs` | The document viewer. Opens an archive PDF at a given page with the search words highlighted, the same way in every current browser. |
