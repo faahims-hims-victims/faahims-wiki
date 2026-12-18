@@ -55,6 +55,7 @@ jobs:
 
           # The list of addresses to send, one per line.
           : > urls.txt
+          : > changed.txt
           if [ "$EVENT" = "workflow_dispatch" ] && [ "${ALL:-yes}" = "yes" ]; then
             for f in sitemap*.xml; do
               grep -o '<loc>[^<]*</loc>' "$f" | sed -e 's/<loc>//' -e 's/<\/loc>//' | grep -v '\.xml$' >> urls.txt || true
@@ -64,6 +65,7 @@ jobs:
                || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
               BEFORE="${AFTER}~1"
             fi
+            git diff --name-only --diff-filter=AMR "$BEFORE" "$AFTER" > changed.txt
             git diff --name-only --diff-filter=AMR "$BEFORE" "$AFTER" -- '*.html' 'docs/**' 'llms.txt' |
             while IFS= read -r f; do
               case "$f" in
@@ -82,8 +84,32 @@ jobs:
           fi
           head -n 25 urls.txt
 
-          # GitHub Pages needs a moment to publish before the crawlers arrive
-          sleep 60
+          # Wait until GitHub Pages serves this build. An endpoint that reads the
+          # key file while Pages is still swapping the site in can be refused, and
+          # reports that as 403 (seen on the 2026-12-18 00:31 UTC mirror update).
+          probe=""
+          while IFS= read -r f; do
+            case "$f" in
+              *.html|*.txt|*.xml) if [ -f "$f" ]; then probe="$f"; break; fi ;;
+            esac
+          done < "changed.txt"
+          if [ -n "$probe" ]; then
+            path=$(python3 -c 'import sys, urllib.parse; f = sys.argv[1]; print("" if f == "index.html" else urllib.parse.quote(f))' "$probe")
+            for i in $(seq 1 20); do
+              if curl -fsS --max-time 30 -o "$RUNNER_TEMP/probe" "https://${HOST}/${path}" && cmp -s "$RUNNER_TEMP/probe" "$probe"; then
+                echo "GitHub Pages is serving this build (checked ${probe})."
+                break
+              fi
+              if [ "$i" -eq 20 ]; then
+                echo "::warning::After five minutes GitHub Pages still served an older ${probe}; sending anyway."
+              else
+                sleep 15
+              fi
+            done
+            sleep 30  # give the other edge servers a moment
+          elif [ -s "changed.txt" ]; then
+            sleep 60  # only files the check cannot compare changed
+          fi
 
           # Refuse to submit if the key file is not serving correctly;
           # a mismatched key silently fails validation at the endpoint.
@@ -99,18 +125,21 @@ jobs:
             --arg host "$HOST" --arg key "$KEY" --arg loc "https://${HOST}/${KEY}.txt" \
             '{host: $host, key: $key, keyLocation: $loc, urlList: .}' > payload.json
 
-          for endpoint in \
-            "https://api.indexnow.org/indexnow" \
-            "https://www.bing.com/indexnow" \
-            "https://yandex.com/indexnow"
-          do
-            code=$(curl -s -o /dev/null -w '%{http_code}' \
-                   -X POST "$endpoint" \
-                   -H "Content-Type: application/json; charset=utf-8" \
-                   --max-time 45 \
-                   --data-binary @payload.json || echo "000")
+          send() {
+            curl -s -o /dev/null -w '%{http_code}' -X POST "$1" \
+                 -H 'Content-Type: application/json; charset=utf-8' --max-time 45 \
+                 --data-binary @payload.json || true
+          }
+          for endpoint in https://api.indexnow.org/indexnow https://www.bing.com/indexnow https://yandex.com/indexnow; do
+            code=$(send "$endpoint")
+            case "$code" in
+              200|202) ;;
+              *) echo "  $code from $endpoint; trying once more in a minute"
+                 sleep 60
+                 code=$(send "$endpoint") ;;
+            esac
             case "$code" in
               200|202) echo "  $code  $endpoint" ;;
-              *)       echo "::warning::$code from $endpoint" ;;
+              *) echo "::warning::$code from $endpoint" ;;
             esac
           done
