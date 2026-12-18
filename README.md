@@ -20,7 +20,7 @@ sources it cites. No trackers, no analytics, no third-party requests, no build s
 | `search-guide.html` | How to use the document search, with worked examples. |
 | `viewer.html`, `js/viewer.mjs` | The document viewer. Opens an archive PDF at a given page with the search words highlighted, the same way in every current browser. |
 | `vendor/pdfjs/` | Mozilla PDF.js 6.5.438 (Apache-2.0), unmodified, served from this site. Used only by the viewer. |
-| `docs/paf/` | 93 primary source documents, 1,567 pages. |
+| `docs/paf/` | 94 primary source documents, 1,569 pages. |
 | `docs/paf/titles.json` | File name, title and page count of each archive PDF. The viewer opens only files listed here. |
 | `search-index.json` | Page-level full-text index of every document, built from the PDFs. Words printed inside pictures (charts, diagrams, slide titles) are kept beside each page's text and searched with it. |
 | `sitemap-index.xml` | Sitemap index; children are `sitemap.xml` and `sitemap-documents.xml`. |
@@ -29,7 +29,7 @@ sources it cites. No trackers, no analytics, no third-party requests, no build s
 
 ## The document archive
 
-Ninety-three documents, every page searchable from the article itself. The archive draws on
+Ninety-four documents, every page searchable from the article itself. The archive draws on
 four sources:
 
 - **The FAA's Other Transaction Agreement with the Air Line Pilots Association**
@@ -52,7 +52,7 @@ Journal articles under publisher copyright are cited rather than hosted.
 Two independent search modes, both client-side:
 
 - **Find in this article** — jumps between matches in the page text.
-- **Search the source documents** — queries the full text of all 93 documents. Each result
+- **Search the source documents** — queries the full text of all 94 documents. Each result
   opens the site's own viewer at the matching page with the search words highlighted.
   When the words on that page are printed inside a picture, the viewer says so and offers
   the arrows to the next match.
