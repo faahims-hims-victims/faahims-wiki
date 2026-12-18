@@ -71,6 +71,10 @@ When adding documents to `docs/paf/`, `search-index.json`, `sitemap-documents.xm
 against each other and must list exactly the same files. The viewer refuses any file
 that is not in `titles.json`, so a new PDF opens in it only after that file is updated.
 
+When `sitemap.xml` or `sitemap-documents.xml` changes, give that sitemap's entry in
+`sitemap-index.xml` the same `<lastmod>` date. Search engines read the index first and may skip
+a sitemap whose date there has not moved.
+
 `vendor/pdfjs/` is the one piece of code the project did not write. It is copied unchanged
 from the `pdfjs-dist` npm release named in `vendor/pdfjs/README.txt`; to update it, replace
 the folder with the same files from a newer release and check the viewer in Chrome,
