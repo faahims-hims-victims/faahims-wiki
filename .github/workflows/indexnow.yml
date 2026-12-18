@@ -1,7 +1,12 @@
 name: IndexNow
 
-# Notifies Bing, Yandex, Seznam and Naver when a page changes.
-# Google ignores IndexNow and discovers changes through the sitemap instead.
+# Tells Bing, Yandex, Seznam, Naver and Yep that pages or documents changed,
+# so they recrawl them soon instead of whenever they next come by. (Bing's
+# index also feeds DuckDuckGo, Yahoo, Ecosia and the AI assistants that search
+# with Bing.) Google does not take IndexNow; it reads the sitemaps.
+#
+# On a push: every changed page, document and llms.txt in that push.
+# Run by hand with "all" set to yes: every address in the sitemaps.
 #
 # The key is deliberately not a secret: IndexNow requires it to be publicly
 # readable at https://faahims.wiki/<key>.txt, which is what proves ownership.
@@ -11,49 +16,89 @@ on:
   push:
     branches: [main]
     paths:
-      - 'index.html'
-      - 'documents.html'
+      - '*.html'
+      - 'docs/**'
+      - 'llms.txt'
+      - 'sitemap*.xml'
   workflow_dispatch:
+    inputs:
+      all:
+        description: 'Submit every address in the sitemaps (yes or no)'
+        required: false
+        default: 'yes'
 
 permissions: {}
 
 jobs:
   submit:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - name: Submit changed pages to IndexNow
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Submit to IndexNow
         env:
           KEY: dfa70ac5c57c492f804df5ce133a4ec7
+          HOST: faahims.wiki
+          EVENT: ${{ github.event_name }}
+          ALL: ${{ github.event.inputs.all }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
         run: |
           set -euo pipefail
+
+          # The list of addresses to send, one per line.
+          : > urls.txt
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "${ALL:-yes}" = "yes" ]; then
+            for f in sitemap*.xml; do
+              grep -o '<loc>[^<]*</loc>' "$f" | sed -e 's/<loc>//' -e 's/<\/loc>//' | grep -v '\.xml$' >> urls.txt || true
+            done
+          else
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
+               || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+              BEFORE="${AFTER}~1"
+            fi
+            git diff --name-only --diff-filter=AMR "$BEFORE" "$AFTER" -- '*.html' 'docs/**' 'llms.txt' |
+            while IFS= read -r f; do
+              case "$f" in
+                404.html|viewer.html) continue ;;
+                index.html) echo "https://${HOST}/" ;;
+                *) printf 'https://%s/%s\n' "$HOST" "$(printf '%s' "$f" | sed 's/ /%20/g')" ;;
+              esac
+            done >> urls.txt
+          fi
+          sort -u urls.txt -o urls.txt
+          count=$(wc -l < urls.txt)
+          echo "Addresses to submit: $count"
+          if [ "$count" -eq 0 ]; then
+            echo "Nothing changed that search engines show."
+            exit 0
+          fi
+          head -n 25 urls.txt
 
           # GitHub Pages needs a moment to publish before the crawlers arrive
           sleep 60
 
-          # Refuse to submit if the key file is not serving correctly —
+          # Refuse to submit if the key file is not serving correctly;
           # a mismatched key silently fails validation at the endpoint.
-          served=$(curl -fsS --max-time 30 "https://faahims.wiki/${KEY}.txt" || true)
+          served=$(curl -fsS --max-time 30 "https://${HOST}/${KEY}.txt" | tr -d '\r\n' || true)
           if [ "$served" != "$KEY" ]; then
             echo "::error::Key file mismatch. Expected '${KEY}', got '${served}'."
-            echo "Check that https://faahims.wiki/${KEY}.txt exists and contains exactly the key."
             exit 1
           fi
           echo "Key file verified."
 
-          payload=$(cat <<JSON
-          {
-            "host": "faahims.wiki",
-            "key": "${KEY}",
-            "keyLocation": "https://faahims.wiki/${KEY}.txt",
-            "urlList": [
-              "https://faahims.wiki/",
-              "https://faahims.wiki/documents.html"
-            ]
-          }
-          JSON
-          )
+          # At most 10,000 addresses per request.
+          head -n 10000 urls.txt | jq -R . | jq -s \
+            --arg host "$HOST" --arg key "$KEY" --arg loc "https://${HOST}/${KEY}.txt" \
+            '{host: $host, key: $key, keyLocation: $loc, urlList: .}' > payload.json
 
-          fail=0
           for endpoint in \
             "https://api.indexnow.org/indexnow" \
             "https://www.bing.com/indexnow" \
@@ -63,15 +108,9 @@ jobs:
                    -X POST "$endpoint" \
                    -H "Content-Type: application/json; charset=utf-8" \
                    --max-time 45 \
-                   -d "$payload" || echo "000")
+                   --data-binary @payload.json || echo "000")
             case "$code" in
               200|202) echo "  $code  $endpoint" ;;
-              *)       echo "::warning::$code from $endpoint"; fail=1 ;;
+              *)       echo "::warning::$code from $endpoint" ;;
             esac
           done
-
-          # One endpoint refusing is not worth failing the run; the shared
-          # endpoint fans out to the others anyway.
-          if [ "$fail" -eq 1 ]; then
-            echo "At least one endpoint did not accept. See warnings above."
-          fi
