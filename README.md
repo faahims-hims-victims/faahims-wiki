@@ -15,7 +15,7 @@ sources it cites. No trackers, no analytics, no third-party requests, no build s
 
 | | |
 |---|---|
-| `index.html` | The article. 180 cited references, full-text search, table of contents. |
+| `index.html` | The article. 172 cited references, full-text search, table of contents. |
 | `documents.html` | Index to the document archive, grouped by provenance. |
 | `search-guide.html` | How to use the document search, with worked examples. |
 | `viewer.html`, `js/viewer.mjs` | The document viewer. Opens an archive PDF at a given page with the search words highlighted, the same way in every current browser. |
@@ -33,13 +33,13 @@ Ninety-four documents, every page searchable from the article itself. The archiv
 four sources:
 
 - **The FAA's Other Transaction Agreement with the Air Line Pilots Association**
-  (693KA9-20-H-00004, 22 September 2020, $530,632.07) — the agreement in force during
+  (693KA9-20-H-00004, 22 September 2020, $530,632.07), the agreement in force during
   the congressionally mandated National Academies study. Its scanned pages were put
   through optical character recognition, so the statement of work is searchable.
 - **The National Academies public access file** for project DBASSE-BBCSS-22-01,
   released by the Public Access Records Office in August 2026, with an updated
   transmission dated 14 October 2026.
-- **The FAA Guide for Aviation Medical Examiners** — the certification and monitoring
+- **The FAA Guide for Aviation Medical Examiners**: the certification and monitoring
   instruments HIMS AMEs work from, including four successive versions of the Step Down
   Plan.
 - **Federal audit, court and rulemaking records**, and the operational documents the
@@ -51,8 +51,8 @@ Journal articles under publisher copyright are cited rather than hosted.
 
 Two independent search modes, both client-side:
 
-- **Find in this article** — jumps between matches in the page text.
-- **Search the source documents** — queries the full text of all 94 documents. Each result
+- **Find in this article**: jumps between matches in the page text.
+- **Search the source documents**: queries the full text of all 94 documents. Each result
   opens the site's own viewer at the matching page with the search words highlighted.
   When the words on that page are printed inside a picture, the viewer says so and offers
   the arrows to the next match.
@@ -67,7 +67,7 @@ served directly by GitHub Pages. Editing `index.html` in the browser is a suppor
 workflow, which is why the code avoids anything requiring recompilation.
 
 When adding documents to `docs/paf/`, `search-index.json`, `sitemap-documents.xml` and
-`docs/paf/titles.json` must be regenerated together — the archive page, the index and the sitemap are checked
+`docs/paf/titles.json` must be regenerated together. The archive page, the index and the sitemap are checked
 against each other and must list exactly the same files. The viewer refuses any file
 that is not in `titles.json`, so a new PDF opens in it only after that file is updated.
 
