@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-uJ62w2E7mYhK53hONDWQF+w1z5LxtEfwDnNBtM+eSKM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<!-- The script-src hash above covers the JSON-LD block below (a data block, never run). Recompute it whenever that block changes. -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Primary source documents: FAA HIMS program archive | FAA HIMS Wiki</title>
 <meta name="description" content="Searchable archive of 94 primary source documents, 1,569 pages, on the FAA HIMS program: the FAA-ALPA agreement, National Academies file and court records.">
@@ -34,8 +35,7 @@
 <meta name="twitter:description" content="Mirror and index of the public access file for the congressionally mandated HIMS and FADAP study, DBASSE-BBCSS-22-01.">
 <meta name="twitter:image" content="https://faahims.wiki/images/social-card.png">
 <meta name="twitter:image:alt" content="FAA HIMS Wiki: the FAA program that monitors pilots for substance use, documented. 94 primary source documents, 1,569 searchable pages, 172 sourced citations.">
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
   {
@@ -75,8 +75,7 @@
    ]
   }
  ]
-}
-</script>
+}</script>
 <style>
 :root{--link:#3366cc;--border:#a2a9b1;--bg:#fff;--soft:#f8f9fa;--text:#202122;--muted:#54595d}
 *{box-sizing:border-box}

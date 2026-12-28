@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-t/u6ia8zLsw+Le5Co1i5KLv2d9qdM5vNABy6j3+JTB4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<!-- The script-src hash above covers the JSON-LD block below (a data block, never run). Recompute it whenever that block changes. -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>How to search the source documents | FAA HIMS Wiki</title>
 <meta name="description" content="How to search the 94 primary source documents on the FAA HIMS program: exact phrases, word forms, abbreviations, numbers, document titles and worked examples.">
@@ -32,8 +33,7 @@
 <meta name="twitter:title" content="How to search the source documents">
 <meta name="twitter:description" content="How to search the 94 primary source documents on the FAA HIMS program: exact phrases, word forms, abbreviations, numbers, document titles and worked examples.">
 <meta name="twitter:image" content="https://faahims.wiki/images/social-card.png">
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
   {
@@ -79,8 +79,7 @@
    ]
   }
  ]
-}
-</script>
+}</script>
 <style>
 :root{--link:#3366cc;--border:#a2a9b1;--bg:#fff;--soft:#f8f9fa;--text:#202122;--muted:#54595d}
 *{box-sizing:border-box}
